@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Soundboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Local Soundboard</h1>
+      <div class="actions">
+        <div class="master-vol" title="Master volume">
+          <button id="masterMuteBtn" class="icon-btn" title="Mute/Unmute Master">🔊</button>
+          <input type="range" id="masterVolume" min="0" max="1" step="0.01" value="1" />
+          <span id="masterVolLabel">100%</span>
+        </div>
+
+        <div class="mode-toggle" title="Global playback behavior">
+          <label for="playMode">Mode:</label>
+          <select id="playMode">
+            <option value="overlap">Overlap</option>
+            <option value="wait">Wait until end</option>
+          </select>
+        </div>
+
+        <button id="stopAllBtn" class="btn danger">Stop All</button>
+        <button id="saveConfigBtn" class="btn primary">Save sounds.js</button>
+      </div>
+    </header>
+
+    <section class="add-panel">
+      <input type="text" id="soundName" placeholder="Button name" />
+      <input type="text" id="soundFile" placeholder="Path (e.g. sounds/laugh.mp3)" />
+      <input type="text" id="soundCategory" placeholder="Category (e.g. SFX)" list="categorySuggestions" />
+      <datalist id="categorySuggestions"></datalist>
+      <input type="text" id="soundHotkey" placeholder="Hotkey (click & press)" readonly />
+      <input type="color" id="soundColor" value="#00d4ff" title="Pad color tag" />
+      <label class="btn secondary file-btn">
+        Pick File
+        <input type="file" id="filePicker" accept="audio/*" hidden />
+      </label>
+      <button id="addBtn" class="btn primary">Add</button>
+    </section>
+
+    <nav id="categoryBar" class="category-bar"></nav>
+
+    <main id="board" class="grid"></main>
+
+    <footer>
+      <p>
+        Click a pad's hotkey badge to rebind, color dot to change tag, or speaker icon to mute.
+        Everything—volumes, mutes, colors, categories, loops & hotkeys—is saved in <code>sounds.js</code>.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Loads your local config file directly -->
+  <script src="sounds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
